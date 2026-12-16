@@ -1,0 +1,81 @@
+{
+    "name": "ruvelo/laravel-qrcode",
+    "description": "QR codes for Laravel: a drop-in successor to simplesoftwareio/simple-qrcode on bacon-qr-code 3. Same methods, PNG without Imagick, logos that still scan, more data types, responses, storage and a Blade component.",
+    "keywords": [
+        "laravel",
+        "qrcode",
+        "qr-code",
+        "qr",
+        "svg",
+        "png",
+        "bacon-qr-code",
+        "simple-qrcode"
+    ],
+    "license": "MIT",
+    "type": "library",
+    "authors": [
+        {
+            "name": "François Bultez",
+            "homepage": "https://github.com/francoisbultez",
+            "role": "Developer"
+        }
+    ],
+    "require": {
+        "php": "^8.3",
+        "bacon/bacon-qr-code": "^3.1",
+        "laravel/framework": "^12.0|^13.0"
+    },
+    "require-dev": {
+        "khanamiryan/qrcode-detector-decoder": "^2.0.3",
+        "larastan/larastan": "^3.13",
+        "laravel/pint": "^1.32",
+        "orchestra/testbench": "^10.0|^11.0",
+        "phpunit/phpunit": "^11.5|^12.0"
+    },
+    "suggest": {
+        "ext-gd": "PNG and WebP codes, and images merged into them.",
+        "ext-imagick": "PNG and WebP codes drawn by ImageMagick, as simple-qrcode drew them; GD is used without it."
+    },
+    "conflict": {
+        "simplesoftwareio/simple-qrcode": "*"
+    },
+    "autoload": {
+        "psr-4": {
+            "Ruvelo\\QrCode\\": "src/"
+        },
+        "files": [
+            "src/aliases.php"
+        ]
+    },
+    "autoload-dev": {
+        "psr-4": {
+            "Ruvelo\\QrCode\\Tests\\": "tests/"
+        }
+    },
+    "scripts": {
+        "test": "phpunit",
+        "lint": "pint --test",
+        "format": "pint",
+        "analyse": "phpstan analyse --memory-limit=1G",
+        "check": [
+            "@lint",
+            "@analyse",
+            "@test"
+        ]
+    },
+    "extra": {
+        "laravel": {
+            "providers": [
+                "Ruvelo\\QrCode\\QrCodeServiceProvider"
+            ],
+            "aliases": {
+                "QrCode": "Ruvelo\\QrCode\\Facades\\QrCode"
+            }
+        }
+    },
+    "config": {
+        "sort-packages": true
+    },
+    "minimum-stability": "stable",
+    "prefer-stable": true
+}
