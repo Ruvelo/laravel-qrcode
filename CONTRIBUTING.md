@@ -10,7 +10,7 @@ Thanks for helping! Codes that don't scan, docs fixes and features are all welco
 
 ## Setup
 
-You need PHP 8.3+ with the gd extension, and Composer. imagick and zbar (`apt install zbar-tools`, `brew install zbar`) are optional: without imagick, its tests are skipped; without zbar, codes are read by a PHP decoder, which is less forgiving, and the one test that needs zbar is skipped.
+You need PHP 8.3+ with the gd extension, and Composer. imagick and zbar (`apt install zbar-tools`, `brew install zbar`) are optional: without imagick, its tests are skipped; without zbar, codes are read by a PHP decoder, which is less forgiving (the test colours are dark enough for it), and the one test that needs zbar is skipped. CI installs zbar.
 
 ```bash
 git clone https://github.com/<you>/laravel-qrcode && cd laravel-qrcode

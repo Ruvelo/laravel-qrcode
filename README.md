@@ -22,6 +22,8 @@
 
 QR codes for Laravel, with the API of `simplesoftwareio/simple-qrcode`. That package hasn't had a release since 2021: it's stuck on bacon-qr-code 2, so it can't be installed next to Laravel Fortify, Jetstream or anything else that needs bacon-qr-code 3, and it raises deprecation notices on PHP 8.4. This one is built on bacon-qr-code 3, for Laravel 12 and 13.
 
+Built to [the Ruvelo Five](https://ruvelo.github.io/#five): compact, correct, clear, complete, customisable.
+
 ## Quick start
 
 ```
@@ -313,6 +315,8 @@ SVG (the default) is inlined; `png` and `webp` become an `<img>` with a data URI
 
 It takes `value`, `format`, `size`, `margin`, `color`, `background`, `style`, `style-size`, `eye`, `eye-color`, `error-correction`, `logo`, `logo-size` and `alt`.
 
+`logo` takes a full path to a file (`/var/www/…`, `C:\…` or `\\server\…`), a URL, or a path from the project's root.
+
 ## Configuration
 
 Defaults for codes made through the facade, the container and the Blade component. To change them:
@@ -346,7 +350,7 @@ The package ships guidelines for [Laravel Boost](https://github.com/laravel/boos
 ## Requirements
 
 - PHP 8.3+
-- Laravel 12 or 13
+- Laravel 12 or 13 (the `illuminate/*` components it uses: console, container, contracts, filesystem, http, support and view)
 - The `gd` extension for PNG and WebP (or `imagick`)
 
 ## Contributing
