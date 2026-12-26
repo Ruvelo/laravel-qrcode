@@ -6,6 +6,17 @@ All notable changes to this project are documented here. The format follows
 
 ## [Unreleased]
 
+## [1.0.1] - 2026-12-26
+
+### Fixed
+
+- `<x-qrcode::code logo="…">` reads Windows full paths (`C:\…`, `C:/…`, `\\server\…`) as full paths, not as paths from the project's root.
+- The test suite passes without zbar: the "eye colors" test uses colours dark enough for the PHP decoder.
+
+### Changed
+
+- Requires the `illuminate/*` components it uses (console, container, contracts, filesystem, http, support, view) instead of all of `laravel/framework`. Nothing changes in a Laravel app.
+
 ## [1.0.0] - 2026-12-16
 
 First release: simplesoftwareio/simple-qrcode's API on bacon-qr-code 3, for Laravel 12 and 13 on PHP 8.3+.
@@ -33,5 +44,6 @@ First release: simplesoftwareio/simple-qrcode's API on bacon-qr-code 3, for Lara
 - Data type and format names are matched whatever their case.
 - `Image` and `ImageMerge` are gone; `merge()` and `mergeString()` do what they did.
 
-[Unreleased]: https://github.com/Ruvelo/laravel-qrcode/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/Ruvelo/laravel-qrcode/compare/v1.0.1...HEAD
+[1.0.1]: https://github.com/Ruvelo/laravel-qrcode/compare/v1.0.0...v1.0.1
 [1.0.0]: https://github.com/Ruvelo/laravel-qrcode/releases/tag/v1.0.0

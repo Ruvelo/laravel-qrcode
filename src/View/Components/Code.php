@@ -101,11 +101,24 @@ class Code extends Component
         }
 
         if ($this->logo !== null) {
-            $absolute = str_starts_with($this->logo, '/') && is_file($this->logo) || str_contains($this->logo, '://');
+            $absolute = self::isAbsolutePath($this->logo) && is_file($this->logo) || str_contains($this->logo, '://');
             $generator->merge($this->logo, $this->logoSize ?? .2, $absolute);
         }
 
         return $generator;
+    }
+
+    /**
+     * /var/www/logo.png, C:\www\logo.png, C:/www/logo.png and
+     * \\server\share\logo.png are absolute. A path that looks absolute
+     * but isn't a file, like simple-qrcode's /public/logo.png, is read from
+     * the project's root.
+     */
+    protected static function isAbsolutePath(string $path): bool
+    {
+        return str_starts_with($path, '/')
+            || str_starts_with($path, '\\\\')
+            || preg_match('/^[A-Za-z]:[\\\\\/]/', $path) === 1;
     }
 
     /**

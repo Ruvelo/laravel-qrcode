@@ -10,6 +10,7 @@ use Illuminate\Support\HtmlString;
 use Ruvelo\QrCode\Facades\QrCode;
 use Ruvelo\QrCode\Generator;
 use Ruvelo\QrCode\Tests\TestCase;
+use Ruvelo\QrCode\View\Components\Code;
 
 final class LaravelTest extends TestCase
 {
@@ -126,6 +127,19 @@ final class LaravelTest extends TestCase
         $html = Blade::render('<x-qrcode::code value="logo" :logo="$logo" />', ['logo' => __DIR__.'/../Fixtures/logo.png']);
 
         $this->assertStringContainsString('xlink:href="data:image/png;base64,', $html);
+    }
+
+    public function test_the_blade_component_knows_absolute_paths_on_every_system(): void
+    {
+        $isAbsolute = new \ReflectionMethod(Code::class, 'isAbsolutePath');
+
+        foreach (['/var/www/logo.png', 'C:\\www\\logo.png', 'c:/www/logo.png', '\\\\server\\share\\logo.png'] as $path) {
+            $this->assertTrue($isAbsolute->invoke(null, $path), $path);
+        }
+
+        foreach (['public/logo.png', 'logo.png', 'C:logo.png', 'https://example.com/logo.png'] as $path) {
+            $this->assertFalse($isAbsolute->invoke(null, $path), $path);
+        }
     }
 
     public function test_the_config_can_be_published(): void

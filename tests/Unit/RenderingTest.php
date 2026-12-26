@@ -28,7 +28,8 @@ final class RenderingTest extends TestCase
         return [
             'plain' => [fn (Generator $g): Generator => $g],
             'colors' => [fn (Generator $g): Generator => $g->color(29, 78, 216)->backgroundColor(255, 251, 235)],
-            'eye colors' => [fn (Generator $g): Generator => $g->eyeColor(0, 220, 38, 38, 0, 0, 0)->eyeFill('#16a34a', '#14532d', 2)],
+            // Dark enough for the PHP decoder, used when zbar isn't installed.
+            'eye colors' => [fn (Generator $g): Generator => $g->eyeColor(0, 127, 29, 29, 0, 0, 0)->eyeFill('#166534', '#14532d', 2)],
             'dots and circle eyes' => [fn (Generator $g): Generator => $g->style('dot', .9)->eye('circle')],
             'round and rounded eyes' => [fn (Generator $g): Generator => $g->style('round', .7)->eye('rounded', 'circle')],
             'pointy eyes' => [fn (Generator $g): Generator => $g->eye('pointy')],
